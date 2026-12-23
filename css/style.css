@@ -1,0 +1,316 @@
+:root {
+    --white: #ffffff;
+    --green: #16a34a;
+    --green-hover: #15803d;
+    --dark-green: #14532d;
+    --light-green: #f0fdf4;
+    --border-green: #bbf7d0;
+    --text: #14291c;
+    --muted: #64748b;
+
+    --radius: 12px;
+    --transition: 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+select {
+    cursor: pointer;
+}
+
+.app {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 40px;
+}
+
+.generator {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+.generator-header h1 {
+    font-size: clamp(3rem, 6.5vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+    color: var(--dark-green);
+}
+
+.tagline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    margin-top: 24px;
+    color: var(--green);
+    font-size: clamp(0.85rem, 1.5vw, 1.2rem);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+}
+
+.generator-controls {
+    width: 100%;
+    max-width: 880px;
+    margin: 64px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.password-display {
+    width: 100%;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    background: var(--light-green);
+    border: 1.5px solid var(--border-green);
+    border-radius: var(--radius);
+    padding: 10px 16px 10px 24px;
+    transition: border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+.password-display:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1);
+}
+
+#passwordOutput {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--dark-green);
+    font-family: "Courier New", monospace;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+#passwordOutput::placeholder {
+    color: var(--muted);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.copy-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    color: var(--dark-green);
+    border: 1px solid var(--border-green);
+    border-radius: 9px;
+    transition: background var(--transition),
+                color var(--transition),
+                transform var(--transition);
+}
+
+.copy-btn:hover {
+    background: var(--green);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.length-selector {
+    width: 100%;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 20px 10px 24px;
+    border: 1.5px solid var(--border-green);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.length-selector label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-green);
+}
+
+#passwordLength {
+    min-width: 100px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-green);
+    border-radius: 9px;
+    background: var(--light-green);
+    color: var(--dark-green);
+    font-weight: 600;
+    outline: none;
+}
+
+.generate-btn {
+    margin-top: 14px;
+    min-height: 60px;
+    padding: 16px 36px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--green);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.18);
+    transition: background var(--transition),
+                transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.generate-btn:hover {
+    background: var(--green-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(22, 163, 74, 0.25);
+}
+
+.generate-btn:active {
+    transform: translateY(0);
+}
+
+.status-message {
+    min-height: 20px;
+    font-size: 0.9rem;
+    color: var(--green);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.github-link {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-green);
+    background: var(--light-green);
+    border: 1px solid var(--border-green);
+    border-radius: 50%;
+    transition: background var(--transition),
+                color var(--transition),
+                transform var(--transition);
+}
+
+.github-link:hover {
+    background: var(--green);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .generator-header h1 {
+        font-size: clamp(2.8rem, 6.5vw, 4.5rem);
+    }
+
+    .generator-controls {
+        max-width: 680px;
+        margin-top: 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .app {
+        padding: 60px 18px 24px;
+    }
+
+    .generator-header h1 {
+        font-size: clamp(2.3rem, 9vw, 3.3rem);
+        letter-spacing: -0.045em;
+    }
+
+    .tagline {
+        gap: 18px;
+        margin-top: 18px;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+    }
+
+    .generator-controls {
+        margin-top: 36px;
+        gap: 16px;
+    }
+
+    .password-display {
+        min-height: 64px;
+        padding: 8px 12px;
+    }
+
+    #passwordOutput {
+        font-size: 1rem;
+    }
+
+    #passwordOutput::placeholder {
+        font-size: 0.85rem;
+    }
+
+    .length-selector {
+        min-height: 64px;
+        padding: 10px 14px;
+    }
+
+    .length-selector label {
+        font-size: 0.95rem;
+    }
+
+    .generate-btn {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
