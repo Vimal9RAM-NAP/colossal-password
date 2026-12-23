@@ -7,7 +7,6 @@
     --border-green: #bbf7d0;
     --text: #14291c;
     --muted: #64748b;
-
     --radius: 12px;
     --transition: 0.25s ease;
 }
@@ -92,6 +91,7 @@ select {
     min-height: 76px;
     display: flex;
     align-items: center;
+    gap: 12px;
     background: var(--light-green);
     border: 1.5px solid var(--border-green);
     border-radius: var(--radius);
@@ -127,6 +127,7 @@ select {
 .copy-btn {
     width: 44px;
     height: 44px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -143,6 +144,43 @@ select {
     background: var(--green);
     color: var(--white);
     transform: translateY(-2px);
+}
+
+.manual-password {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    text-align: left;
+}
+
+.manual-password label {
+    color: var(--dark-green);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+#manualPassword {
+    width: 100%;
+    min-height: 60px;
+    padding: 14px 20px;
+    border: 1.5px solid var(--border-green);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--dark-green);
+    transition: border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+#manualPassword::placeholder {
+    color: var(--muted);
+}
+
+#manualPassword:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1);
 }
 
 .length-selector {
@@ -173,7 +211,6 @@ select {
     background: var(--light-green);
     color: var(--dark-green);
     font-weight: 600;
-    outline: none;
 }
 
 .generate-btn {
@@ -288,6 +325,10 @@ a:focus-visible {
 
     #passwordOutput::placeholder {
         font-size: 0.85rem;
+    }
+
+    .manual-password label {
+        font-size: 0.95rem;
     }
 
     .length-selector {
