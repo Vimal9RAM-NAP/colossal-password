@@ -1,112 +1,103 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const passwordOutput = document.getElementById("passwordOutput");
+    const generatedPassword = document.getElementById("generatedPassword");
+    const manualPassword = document.getElementById("manualPassword");
     const passwordLength = document.getElementById("passwordLength");
     const generateBtn = document.getElementById("generateBtn");
     const copyBtn = document.getElementById("copyBtn");
-    const statusMessage = document.getElementById("statusMessage");
+    const strengthText = document.getElementById("strengthText");
 
     const placeholderText = "Your password will appear here";
-    const demoValue = "G7@kP!2mR#8vL$4xQ9&zT";
+    const sampleOutput = "Sample preview only";
 
-    let statusTimeout;
-    let typingTimeout;
-    let characterIndex = 0;
-    let deleting = false;
-    let isTyping = false;
+    let animationTimer;
+    let copyTimer;
 
-    function showStatus(message) {
-        clearTimeout(statusTimeout);
-        statusMessage.textContent = message;
+    function animateOutput(text) {
+        clearInterval(animationTimer);
 
-        statusTimeout = setTimeout(() => {
-            statusMessage.textContent = "";
-        }, 2500);
-    }
-
-    function typePlaceholder() {
-        if (passwordOutput.value || isTyping) return;
-
-        characterIndex += deleting ? -1 : 1;
-        passwordOutput.placeholder = placeholderText.slice(0, characterIndex);
-
-        let delay = deleting ? 35 : 75;
-
-        if (characterIndex === placeholderText.length) {
-            deleting = true;
-            delay = 1800;
-        } else if (characterIndex === 0) {
-            deleting = false;
-            delay = 500;
-        }
-
-        typingTimeout = setTimeout(typePlaceholder, delay);
-    }
-
-    function startTyping() {
-        clearTimeout(typingTimeout);
-        characterIndex = 0;
-        deleting = false;
-        passwordOutput.placeholder = "";
-        typingTimeout = setTimeout(typePlaceholder, 400);
-    }
-
-    function animateOutput(value) {
-        clearTimeout(typingTimeout);
-        passwordOutput.value = "";
-        passwordOutput.placeholder = "";
-        isTyping = true;
-
+        generatedPassword.value = "";
         let index = 0;
 
-        function typeCharacter() {
-            passwordOutput.value = value.slice(0, ++index);
+        animationTimer = setInterval(() => {
+            generatedPassword.value = text.slice(0, ++index);
 
-            if (index < value.length) {
-                typingTimeout = setTimeout(typeCharacter, 55);
-            } else {
-                isTyping = false;
-                showStatus("Demo value displayed.");
+            if (index >= text.length) {
+                clearInterval(animationTimer);
             }
-        }
-
-        typeCharacter();
+        }, 45);
     }
 
-    generateBtn.addEventListener("click", () => {
-        const length = Number(passwordLength.value);
-        const value = demoValue.slice(0, length);
-
-        animateOutput(value);
-    });
-
-    copyBtn.addEventListener("click", async () => {
-        if (isTyping) {
-            showStatus("Wait for the animation to finish.");
+    function animatePlaceholder() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            generatedPassword.placeholder = placeholderText;
             return;
         }
 
-        if (!passwordOutput.value) {
-            showStatus("Generate a value first.");
+        let index = 0;
+        let deleting = false;
+
+        function tick() {
+            if (generatedPassword.value || document.hidden) {
+                setTimeout(tick, 500);
+                return;
+            }
+
+            generatedPassword.placeholder = placeholderText.slice(0, index);
+
+            if (!deleting && index === placeholderText.length) {
+                deleting = true;
+                setTimeout(tick, 1800);
+                return;
+            }
+
+            if (deleting && index === 0) {
+                deleting = false;
+            }
+
+            index += deleting ? -1 : 1;
+
+            setTimeout(tick, deleting ? 35 : 75);
+        }
+
+        tick();
+    }
+
+    generateBtn.addEventListener("click", () => {
+        animateOutput(sampleOutput);
+        copyBtn.textContent = "Copy";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+        if (!generatedPassword.value) {
             return;
         }
 
         try {
-            await navigator.clipboard.writeText(passwordOutput.value);
-            showStatus("Copied to clipboard.");
+            await navigator.clipboard.writeText(generatedPassword.value);
+            copyBtn.textContent = "Copied";
         } catch {
-            passwordOutput.focus();
-            passwordOutput.select();
-            showStatus("Press Ctrl+C or Cmd+C to copy.");
+            generatedPassword.select();
+            copyBtn.textContent = "Select & copy";
         }
+
+        clearTimeout(copyTimer);
+
+        copyTimer = setTimeout(() => {
+            copyBtn.textContent = "Copy";
+        }, 1800);
     });
 
     passwordLength.addEventListener("change", () => {
-        clearTimeout(typingTimeout);
-        isTyping = false;
-        passwordOutput.value = "";
-        statusMessage.textContent = "";
-        startTyping();
+        clearInterval(animationTimer);
+        generatedPassword.value = "";
+        copyBtn.textContent = "Copy";
     });
 
-    startTyping();
+    manualPassword.addEventListener("input", () => {
+        strengthText.textContent = manualPassword.value
+            ? "Input entered — strength not assessed"
+            : "Strength: Not assessed";
+    });
+
+    animatePlaceholder();
 });
