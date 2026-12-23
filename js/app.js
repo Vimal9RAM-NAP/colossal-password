@@ -6,11 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const statusMessage = document.getElementById("statusMessage");
 
     const placeholderText = "Your password will appear here";
+    const demoValue = "G7@kP!2mR#8vL$4xQ9&zT";
 
     let statusTimeout;
     let typingTimeout;
     let characterIndex = 0;
     let deleting = false;
+    let isTyping = false;
 
     function showStatus(message) {
         clearTimeout(statusTimeout);
@@ -22,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function typePlaceholder() {
-        if (passwordOutput.value) return;
+        if (passwordOutput.value || isTyping) return;
 
         characterIndex += deleting ? -1 : 1;
         passwordOutput.placeholder = placeholderText.slice(0, characterIndex);
@@ -48,20 +50,41 @@ document.addEventListener("DOMContentLoaded", () => {
         typingTimeout = setTimeout(typePlaceholder, 400);
     }
 
-    generateBtn.addEventListener("click", () => {
+    function animateOutput(value) {
         clearTimeout(typingTimeout);
+        passwordOutput.value = "";
+        passwordOutput.placeholder = "";
+        isTyping = true;
 
+        let index = 0;
+
+        function typeCharacter() {
+            passwordOutput.value = value.slice(0, ++index);
+
+            if (index < value.length) {
+                typingTimeout = setTimeout(typeCharacter, 55);
+            } else {
+                isTyping = false;
+                showStatus("Demo value displayed.");
+            }
+        }
+
+        typeCharacter();
+    }
+
+    generateBtn.addEventListener("click", () => {
         const length = Number(passwordLength.value);
-        const sample = "DemoValue123!";
+        const value = demoValue.slice(0, length);
 
-        passwordOutput.value = sample.repeat(
-            Math.ceil(length / sample.length)
-        ).slice(0, length);
-
-        showStatus("Demo value displayed.");
+        animateOutput(value);
     });
 
     copyBtn.addEventListener("click", async () => {
+        if (isTyping) {
+            showStatus("Wait for the animation to finish.");
+            return;
+        }
+
         if (!passwordOutput.value) {
             showStatus("Generate a value first.");
             return;
@@ -78,6 +101,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     passwordLength.addEventListener("change", () => {
+        clearTimeout(typingTimeout);
+        isTyping = false;
         passwordOutput.value = "";
         statusMessage.textContent = "";
         startTyping();
