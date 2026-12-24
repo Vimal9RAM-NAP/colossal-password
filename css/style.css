@@ -120,6 +120,7 @@ button:active {
     border-radius: 12px;
     background: var(--green-light);
     color: var(--green-dark);
+    white-space: nowrap;
 }
 
 .copy-btn:hover {
@@ -149,13 +150,14 @@ label {
     width: 0;
     height: 100%;
     background: var(--green);
-    transition: width 0.25s;
+    transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 #strengthText {
     margin-top: 8px;
     color: var(--muted);
     font-size: 0.85rem;
+    font-weight: 700;
 }
 
 .generate-btn {
@@ -170,13 +172,6 @@ label {
 
 .generate-btn:hover {
     background: var(--green-dark);
-}
-
-.prototype-note {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--muted);
 }
 
 footer {
