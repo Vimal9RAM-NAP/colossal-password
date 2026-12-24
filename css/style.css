@@ -7,6 +7,8 @@
     --text: #14251a;
     --muted: #64748b;
     --border: #cce5d3;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
 }
 
 * {
@@ -25,10 +27,124 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Topbar & Hamburger Menu */
+.topbar {
+    width: 100%;
+    padding: 18px 24px 0;
+    display: flex;
+    align-items: center;
+}
+
+.menu-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 14px rgba(22, 101, 52, 0.06);
+}
+
+.menu-btn span {
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+}
+
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 37, 26, 0.35);
+    z-index: 20;
+}
+
+.nav-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(300px, 84vw);
+    height: 100vh;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 30;
+    box-shadow: 12px 0 32px rgba(20, 37, 26, 0.12);
+}
+
+.nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.close-btn {
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.close-btn:hover {
+    background: var(--background);
+    color: var(--text);
+}
+
+.nav-item {
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+}
+
+.nav-item:hover {
+    background: var(--background);
+}
+
+.nav-item.is-active {
+    background: var(--green-light);
+    color: var(--green-dark);
+}
+
+.nav-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vault-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--muted);
+}
+
+.vault-badge.is-unlocked {
+    background: var(--green-light);
+    color: var(--green-dark);
+}
+
 .app {
     width: min(720px, 92%);
     margin: auto;
-    padding: 48px 0 24px;
+    padding: 28px 0 24px;
 }
 
 .hero {
@@ -67,6 +183,11 @@ body {
 .generator-card h2 {
     font-size: 1.25rem;
     margin-bottom: 14px;
+}
+
+.generator-card h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
 }
 
 .output-group {
@@ -116,7 +237,7 @@ button:active {
 }
 
 .copy-btn {
-    padding: 0 20px;
+    padding: 0 18px;
     border-radius: 12px;
     background: var(--green-light);
     color: var(--green-dark);
@@ -125,6 +246,44 @@ button:active {
 
 .copy-btn:hover {
     background: #bbf7d0;
+}
+
+.save-btn {
+    padding: 0 18px;
+    border-radius: 12px;
+    background: var(--text);
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.save-btn:hover {
+    background: #243e2d;
+}
+
+.secondary-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #eef2f6;
+    color: var(--text);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.secondary-btn:hover {
+    background: #dce3ea;
+}
+
+.danger-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--danger-light);
+    color: var(--danger);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.danger-btn:hover {
+    background: #fecaca;
 }
 
 .manual-password,
@@ -174,6 +333,111 @@ label {
     background: var(--green-dark);
 }
 
+.generate-btn.compact-btn {
+    width: auto;
+    margin-top: 0;
+    padding: 0 22px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* Vault Styles */
+.vault-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.vault-subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.vault-message {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.vault-message.is-error {
+    color: var(--danger);
+}
+
+.vault-form {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #f9fcf9;
+    margin-bottom: 20px;
+}
+
+.vault-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.vault-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.vault-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vault-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+}
+
+.vault-meta {
+    min-width: 0;
+}
+
+.vault-title {
+    font-weight: 700;
+}
+
+.vault-user {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.vault-secret {
+    font-family: monospace;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    word-break: break-all;
+}
+
+.vault-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.vault-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
 footer {
     padding: 20px;
 }
@@ -188,17 +452,35 @@ footer a:hover {
     color: var(--green);
 }
 
+@media (max-width: 600px) {
+    .vault-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vault-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vault-actions {
+        justify-content: flex-end;
+    }
+}
+
 @media (max-width: 480px) {
     .hero p {
         letter-spacing: 2px;
         font-size: 0.75rem;
     }
 
-    .output-group {
+    .output-group,
+    .vault-toolbar {
         flex-direction: column;
     }
 
-    .copy-btn {
-        padding: 12px;
+    .copy-btn,
+    .save-btn,
+    .generate-btn.compact-btn {
+        padding: 13px;
     }
 }
