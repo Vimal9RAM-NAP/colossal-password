@@ -24,7 +24,7 @@
                     id="generatedPassword"
                     placeholder="Your password will appear here"
                     readonly
-                    aria-label="Generated password preview"
+                    aria-label="Generated password"
                 >
 
                 <button id="copyBtn" class="copy-btn" type="button">
@@ -33,7 +33,7 @@
             </div>
 
             <div class="manual-password">
-                <label for="manualPassword">Enter Your Password</label>
+                <label for="manualPassword">Test Your Own Password</label>
 
                 <input
                     type="password"
@@ -42,11 +42,11 @@
                     autocomplete="off"
                 >
 
-                <div class="strength-track">
+                <div class="strength-track" aria-hidden="true">
                     <div id="strengthBar"></div>
                 </div>
 
-                <p id="strengthText">Strength: Not assessed</p>
+                <p id="strengthText" aria-live="polite">Strength: Not assessed</p>
             </div>
 
             <div class="length-group">
@@ -67,10 +67,6 @@
             <button id="generateBtn" class="generate-btn" type="button">
                 LET THE MAGIC BEGIN
             </button>
-
-            <p class="prototype-note">
-                Interface preview — sample output only.
-            </p>
         </section>
     </main>
 
