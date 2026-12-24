@@ -56,15 +56,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- Menu & Navigation ---
     function setMenuOpen(isOpen) {
-        menuBtn.setAttribute("aria-expanded", String(isOpen));
-        navDrawer.hidden = !isOpen;
-        navBackdrop.hidden = !isOpen;
+        if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+        if (navDrawer) {
+            navDrawer.hidden = !isOpen;
+            navDrawer.setAttribute("aria-hidden", String(!isOpen));
+        }
+        if (navBackdrop) {
+            navBackdrop.hidden = !isOpen;
+        }
     }
 
     function switchView(viewName) {
         const isVault = viewName === "vault";
-        generatorView.hidden = isVault;
-        vaultView.hidden = !isVault;
+        if (generatorView) generatorView.hidden = isVault;
+        if (vaultView) vaultView.hidden = !isVault;
 
         navItems.forEach((btn) => {
             btn.classList.toggle("is-active", btn.dataset.view === viewName);
@@ -76,11 +83,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    menuBtn.addEventListener("click", () => setMenuOpen(true));
-    closeMenuBtn.addEventListener("click", () => setMenuOpen(false));
-    navBackdrop.addEventListener("click", () => setMenuOpen(false));
+    menuBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMenuOpen(true);
+    });
+
+    closeMenuBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMenuOpen(false);
+    });
+
+    document.addEventListener("click", (e) => {
+        if (e.target.closest("#closeMenuBtn")) {
+            setMenuOpen(false);
+        }
+    });
+
+    navBackdrop?.addEventListener("click", () => setMenuOpen(false));
+
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !navDrawer.hidden) {
+        if (e.key === "Escape" && navDrawer && !navDrawer.hidden) {
             setMenuOpen(false);
         }
     });
