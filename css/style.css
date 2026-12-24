@@ -17,6 +17,10 @@
     padding: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     min-height: 100vh;
     display: flex;
@@ -87,7 +91,13 @@ body {
     letter-spacing: 1px;
 }
 
+.nav-header span {
+    color: var(--green);
+}
+
 .close-btn {
+    position: relative;
+    z-index: 2;
     background: transparent;
     color: var(--muted);
     font-size: 1.1rem;
@@ -483,25 +493,4 @@ footer a:hover {
     .generate-btn.compact-btn {
         padding: 13px;
     }
-}
-.nav-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-}
-
-.nav-header span {
-    color: var(--green);
-}
-
-.close-btn {
-    position: relative;
-    z-index: 2;
-    background: transparent;
-    color: var(--muted);
-    font-size: 1.1rem;
-    padding: 6px 10px;
-    border-radius: 8px;
 }
