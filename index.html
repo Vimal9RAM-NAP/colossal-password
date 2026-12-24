@@ -9,13 +9,52 @@
 </head>
 <body>
 
+    <header class="topbar">
+        <button
+            id="menuBtn"
+            class="menu-btn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="navDrawer"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <div id="navBackdrop" class="nav-backdrop" hidden></div>
+
+    <nav id="navDrawer" class="nav-drawer" aria-label="Primary navigation" hidden>
+        <div class="nav-header">
+            <strong>COLOSSAL</strong>
+            <button id="closeMenuBtn" class="close-btn" type="button" aria-label="Close menu">✕</button>
+        </div>
+
+        <button class="nav-item is-active" type="button" data-view="generator">
+            Generator
+        </button>
+        <button class="nav-item" type="button" data-view="vault">
+            Password Vault
+        </button>
+
+        <div class="nav-footer">
+            <span id="vaultStatusBadge" class="vault-badge">Vault Locked</span>
+            <button id="lockVaultBtn" class="secondary-btn" type="button" hidden>
+                Lock Vault
+            </button>
+        </div>
+    </nav>
+
     <main class="app">
         <header class="hero">
             <h1>COLOSSAL <span>PASSWORD</span></h1>
             <p>INSTANT <span>•</span> EASY <span>•</span> STRONG</p>
         </header>
 
-        <section class="generator-card">
+        <!-- GENERATOR VIEW -->
+        <section id="generatorView" class="generator-card" aria-label="Password Generator">
             <h2>Generated Password</h2>
 
             <div class="output-group">
@@ -29,6 +68,10 @@
 
                 <button id="copyBtn" class="copy-btn" type="button">
                     Copy
+                </button>
+
+                <button id="saveGeneratedBtn" class="save-btn" type="button">
+                    Save
                 </button>
             </div>
 
@@ -67,6 +110,97 @@
             <button id="generateBtn" class="generate-btn" type="button">
                 LET THE MAGIC BEGIN
             </button>
+        </section>
+
+        <!-- PASSWORD MANAGER / VAULT VIEW -->
+        <section id="vaultView" class="generator-card" aria-label="Password Vault" hidden>
+            <div class="vault-top">
+                <div>
+                    <h2>Password Vault</h2>
+                    <p class="vault-subtitle">Encrypted locally in your browser with AES-GCM.</p>
+                </div>
+                <button id="vaultLockToggleBtn" class="secondary-btn" type="button" hidden>
+                    Lock
+                </button>
+            </div>
+
+            <!-- Unlock / Setup Form -->
+            <form id="unlockForm" class="vault-auth">
+                <label id="masterLabel" for="masterPasswordInput">Create a Master Password</label>
+                <div class="output-group">
+                    <input
+                        type="password"
+                        id="masterPasswordInput"
+                        placeholder="Enter master password (min 8 chars)"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button id="unlockBtn" class="generate-btn compact-btn" type="submit">
+                        Unlock
+                    </button>
+                </div>
+                <p id="vaultAuthMessage" class="vault-message" aria-live="polite"></p>
+            </form>
+
+            <!-- Unlocked Vault Content -->
+            <div id="vaultContent" hidden>
+                <form id="saveEntryForm" class="vault-form">
+                    <h3>Add / Store Credential</h3>
+
+                    <div class="vault-grid">
+                        <div>
+                            <label for="entryLabel">Site or App</label>
+                            <input
+                                type="text"
+                                id="entryLabel"
+                                placeholder="e.g. GitHub"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="entryUsername">Username or Email</label>
+                            <input
+                                type="text"
+                                id="entryUsername"
+                                placeholder="e.g. user@example.com"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="vault-password-row">
+                        <label for="entryPassword">Password</label>
+                        <div class="output-group">
+                            <input
+                                type="password"
+                                id="entryPassword"
+                                placeholder="Paste or generate a password"
+                                required
+                            >
+                            <button id="fillGeneratedBtn" class="copy-btn" type="button">
+                                Use Generated
+                            </button>
+                            <button type="submit" class="save-btn">
+                                Save Entry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="vault-toolbar">
+                    <input
+                        type="search"
+                        id="vaultSearch"
+                        placeholder="Search saved accounts..."
+                        aria-label="Search saved passwords"
+                    >
+                    <button id="clearVaultBtn" class="danger-btn" type="button">
+                        Wipe Vault
+                    </button>
+                </div>
+
+                <ul id="vaultList" class="vault-list" aria-live="polite"></ul>
+            </div>
         </section>
     </main>
 
