@@ -1,5 +1,3 @@
-# Colossal Password
-
 <div align="center">
   <img src="assets/icons/logo-banner.png" alt="Colossal Password" width="100%">
 </div>
