@@ -1,7 +1,7 @@
 # Colossal Password
 
 <div align="center">
-  <img src="assets/logo-banner.png" alt="Colossal Password" width="100%">
+  <img src="assets/icons/logo-banner.png" alt="Colossal Password" width="100%">
 </div>
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
