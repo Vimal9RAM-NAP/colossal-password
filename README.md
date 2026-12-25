@@ -112,7 +112,7 @@ python3 -m http.server 8000
 
 4. Open `http://localhost:8000` in your browser.
 
-Alternatively, use the Live Server extension in Visual Studio Code.
+*Alternatively, use the Live Server extension in Visual Studio Code.*
 
 ## Usage
 
@@ -125,9 +125,9 @@ Alternatively, use the Live Server extension in Visual Studio Code.
 
 ### Check Password Strength
 
-Enter a password in the manual input field to view its estimated strength.
+*Enter a password in the manual input field to view its estimated strength.*
 
-The strength indicator uses a simple length and character-variety scoring system rather than a comprehensive password-cracking analysis.
+*The strength indicator uses a simple length and character-variety scoring system rather than a comprehensive password-cracking analysis.*
 
 ### Manage Vault Entries
 
@@ -139,9 +139,9 @@ The strength indicator uses a simple length and character-variety scoring system
 
 ## Data and Privacy
 
-The application is designed to perform password generation and vault operations within the browser. It does not require a backend, user account or external database.
+*The application is designed to perform password generation and vault operations within the browser. It does not require a backend, user account or external database.*
 
-Vault entries are stored as an encrypted payload in local storage. The vault is not synchronized across devices or browsers.
+*Vault entries are stored as an encrypted payload in local storage. The vault is not synchronized across devices or browsers.*
 
 ## License
 
